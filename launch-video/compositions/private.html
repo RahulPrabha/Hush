@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pv-title { left: 132px; top: 150px; font-size: 262px; margin: 0; }
+    .pv-sub { left: 148px; font-size: 52px; }
+    #pv-a { top: 788px; }
+    #pv-b { top: 866px; color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="private" data-width="1920" data-height="1080">
+    <div class="stage">
+      <h2 class="title" id="pv-title"><span class="line" id="pv-1">Offline.</span><span class="line" id="pv-2">Private.</span></h2>
+      <p class="sub pv-sub" id="pv-a">Every sound is generated live on your Mac.</p>
+      <p class="sub pv-sub" id="pv-b">No analytics. No audio files.</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const d = window.HUSH.duration.private;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pv-1", { opacity: 0, filter: "blur(20px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24 }, 0.08);
+      tl.fromTo("#pv-2", { opacity: 0, filter: "blur(20px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.24 }, 0.62);
+      tl.fromTo("#pv-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 1.15);
+      tl.fromTo("#pv-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 1.85);
+      tl.to(["#pv-title", "#pv-a", "#pv-b"], { opacity: 0, scale: 0.94, filter: "blur(14px)", duration: 0.26, ease: "power3.in" }, d - 0.28);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["private"] = tl;
+    })();
+  </script>
+</template>

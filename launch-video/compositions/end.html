@@ -1,0 +1,32 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #nd-icon { position: absolute; left: 236px; top: 270px; width: 400px; height: 400px; }
+    #nd-name { left: 694px; top: 262px; font-size: 248px; margin: 0; }
+    #nd-tag { left: 708px; top: 546px; font-size: 68px; color: var(--ink); font-weight: 600; }
+    #nd-price { left: 710px; top: 756px; font-size: 46px; color: var(--accent); }
+    #nd-url { left: 710px; top: 830px; font-size: 46px; }
+  </style>
+  <div id="root" data-composition-id="end" data-width="1920" data-height="1080">
+    <div class="stage">
+      <img id="nd-icon" src="assets/generated/app-icon.png" />
+      <h2 class="title" id="nd-name">Hush</h2>
+      <p class="sub" id="nd-tag">Brown noise in your menu bar</p>
+      <p class="sub" id="nd-price">Pay what you want · macOS 13 or later</p>
+      <p class="sub" id="nd-url">github.com/RahulPrabha/Hush</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#nd-icon", { scale: 0.4, rotation: -8, opacity: 0, filter: "blur(18px)" },
+        { scale: 1, rotation: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "back.out(1.4)" }, 0.05);
+      tl.fromTo("#nd-name", { clipPath: "inset(-10% 100% -20% 0)" }, { clipPath: "inset(-10% -4% -20% 0)", duration: 0.6, ease: "power3.inOut" }, 0.25);
+      tl.fromTo("#nd-tag", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35 }, 0.75);
+      tl.fromTo(["#nd-price", "#nd-url"], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: "power4.out" }, 1.2);
+      tl.set({}, {}, window.HUSH.duration.end);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

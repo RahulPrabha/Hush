@@ -1,0 +1,28 @@
+{
+  "hookClick": 1.6,
+  "scenes": [
+    { "id": "hook", "duration": 5.0 },
+    { "id": "nothing", "duration": 3.6 },
+    { "id": "reveal", "duration": 3.5 },
+    { "id": "panel", "duration": 13.1 },
+    { "id": "extras", "duration": 6.8 },
+    { "id": "terminal", "duration": 8.4, "cli": true },
+    { "id": "private", "duration": 4.4 },
+    { "id": "end", "duration": 5.4 }
+  ],
+  "terminal": {
+    "mediaStart": 0.5,
+    "rate": 1.45,
+    "events": [
+      { "at": 4.57, "set": { "playing": true, "sound": "Speech Blocker", "volume": 0.5 } },
+      { "at": 7.77, "set": { "volume": 0.4 } }
+    ]
+  },
+  "music": {
+    "file": "assets/music/another-august.m4a",
+    "start": 0,
+    "demoLufs": -26,
+    "endLufs": -17
+  },
+  "productLufs": -21
+}

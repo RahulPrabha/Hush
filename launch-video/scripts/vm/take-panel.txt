@@ -1,0 +1,14 @@
+# The controls panel, one take. "@icon" is the menu bar item; other positions are
+# points from the top-left corner of the panel's window.
+# Left-click the menu bar icon to open.
+0.80 click @icon
+# A click on the empty header so the panel takes the next drag.
+1.60 click 82 54
+# Cutoff slider: 500 Hz down to about 110 Hz (the track runs from x 56.5 to 322.5).
+2.60 drag 322 253.5 106 253.5 2.4
+# Back up to about 380 Hz.
+5.90 drag 106 253.5 256 253.5 1.2
+# Speech Blocker.
+8.00 click 100 147.5
+# Volume 50 down to about 30 (the panel is 97 pt shorter now).
+10.20 drag 188.5 254 135 254 1.0

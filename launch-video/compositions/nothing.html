@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .no-line { left: 140px; font-size: 176px; margin: 0; white-space: nowrap; }
+    #no-1 { top: 186px; }
+    #no-2 { top: 446px; }
+    #no-3 { top: 706px; }
+  </style>
+  <div id="root" data-composition-id="nothing" data-width="1920" data-height="1080">
+    <div class="stage">
+      <h2 class="title no-line" id="no-1">No browser tab.</h2>
+      <h2 class="title no-line" id="no-2">No streaming.</h2>
+      <h2 class="title no-line" id="no-3">No account.</h2>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      ["#no-1", "#no-2", "#no-3"].forEach((id, i) => {
+        tl.fromTo(id, { opacity: 0, y: 90, filter: "blur(16px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.34, ease: "power4.out" }, 0.06 + i * 0.82);
+      });
+      const out = window.HUSH.duration.nothing - 0.3;
+      tl.to([".no-line"], { x: -620, opacity: 0, filter: "blur(18px)", duration: 0.3, stagger: 0.035, ease: "power3.in" }, out - 0.07);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["nothing"] = tl;
+    })();
+  </script>
+</template>

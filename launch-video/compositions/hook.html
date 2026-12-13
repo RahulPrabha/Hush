@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* 1582: macOS's screen-recording dot sits past this; it isn't part of the app. */
+    .hk-bar { position: absolute; left: 0; top: 0; width: 1582px; height: 26px; overflow: hidden; }
+    .hk-bar img { left: 0; top: 0; width: 1600px; height: 26px; }
+    /* A patch of empty menu bar over the captured icon, then the same icon drawn at 16x. */
+    #hk-patch { position: absolute; left: 1335px; top: 2px; width: 26px; height: 24px;
+      background: url("assets/captures/menubar-stopped.png") -1290px -2px / 1600px 26px no-repeat; }
+    #hk-icon-stopped, #hk-icon-playing { left: 1339px; top: 6px; width: 18px; height: 18px; opacity: 0.92; }
+    #hk-title { left: 140px; top: 400px; font-size: 138px; }
+    #hk-sub { left: 148px; top: 896px; font-size: 46px; }
+    #hk-cursor { width: 70px; height: 105px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="world" id="hk-world" data-layout-allow-overflow>
+        <!-- Menu bar only: below it the stills are wallpaper, which .world already draws. -->
+        <div class="hk-bar"><img id="hk-bar-stopped" src="assets/captures/menubar-stopped.png" /></div>
+        <div class="hk-bar"><img id="hk-bar-playing" src="assets/captures/menubar-playing.png" /></div>
+        <div id="hk-patch"></div>
+        <img id="hk-icon-stopped" src="assets/generated/icon-stopped.png" />
+        <img id="hk-icon-playing" src="assets/generated/icon-playing.png" />
+      </div>
+      <h1 class="title" id="hk-title">
+        <span class="line">Brown noise,</span><span class="line">one right-click</span><span class="line">away.</span>
+      </h1>
+      <p class="sub" id="hk-sub">No window to open. Right-click to stop, too.</p>
+      <div class="cursor" id="hk-cursor"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const CLICK = window.HUSH.hookClick;
+      const S = 4, X = -(1600 - 1920 / S) * S;                       // camera on the right end of the menu bar
+      const icon = { x: 1348 * S + X, y: 15 * S };       // the menu bar item, in frame pixels
+      document.getElementById("hk-cursor").innerHTML = window.HUSH.cursorSvg;
+      gsap.set("#hk-world", { x: X, y: 0, scale: S });
+      gsap.set(["#hk-bar-playing", "#hk-icon-playing"], { opacity: 0 });
+      gsap.set("#hk-cursor", { x: 1560, y: 760 });
+      const tl = gsap.timeline({ paused: true });
+      tl.to("#hk-cursor", { x: icon.x - 6, y: icon.y - 2, duration: 1.05, ease: "power3.inOut" }, CLICK - 1.2);
+      tl.to("#hk-cursor", { scale: 0.86, transformOrigin: "0 0", duration: 0.07 }, CLICK - 0.07);
+      tl.to("#hk-cursor", { scale: 1, duration: 0.14 }, CLICK);
+      // The click: the app's icon changes on the same frame.
+      tl.set(["#hk-bar-playing"], { opacity: 1 }, CLICK);
+      tl.set("#hk-icon-playing", { opacity: 0.92 }, CLICK);
+      tl.set("#hk-icon-stopped", { opacity: 0 }, CLICK);
+      tl.fromTo("#hk-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, CLICK + 0.35);
+      tl.to("#hk-cursor", { x: icon.x + 150, y: icon.y + 210, duration: 0.8, ease: "power2.inOut" }, CLICK + 0.45);
+      // Whip up and out.
+      const out = window.HUSH.duration.hook - 0.34;
+      tl.to(["#hk-world"], { y: -720, duration: 0.34, ease: "power3.in" }, out);
+      tl.to(["#hk-title", "#hk-sub", "#hk-cursor"], { y: "-=560", opacity: 0, filter: "blur(14px)", duration: 0.34, ease: "power3.in" }, out);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

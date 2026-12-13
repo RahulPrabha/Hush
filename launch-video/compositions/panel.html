@@ -1,0 +1,132 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    /* Only the top strip of each menu bar capture: the panel itself is the video. */
+    .pn-bar { position: absolute; left: 0; top: 0; width: 1582px; height: 26px; overflow: hidden; }
+    .pn-bar img { left: 0; top: 0; width: 1600px; height: 26px; }
+    #pn-shadow { position: absolute; left: 0; top: 0; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.45)); }
+    #pn-mask { position: absolute; left: 1158px; top: 26px; width: 386px; height: 583px; }
+    #pn-video { left: 0; top: 0; width: 386px; height: 583px; }
+    #pn-cursor { width: 24px; height: 36px; }
+    .pn-title { left: 120px; margin: 0; }
+    .pn-sub { left: 126px; font-size: 36px; }
+    #pn-a { top: 390px; font-size: 118px; }
+    #pn-b { top: 364px; font-size: 112px; }
+    #pn-c { top: 364px; font-size: 112px; }
+    #pn-d { top: 364px; font-size: 112px; }
+    #pn-b-sub, #pn-c-sub, #pn-d-sub { top: 646px; }
+  </style>
+  <div id="root" data-composition-id="panel" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="world" id="pn-world" data-layout-allow-overflow>
+        <div class="pn-bar" id="pn-bar-closed"><img src="assets/captures/menubar-playing.png" /></div>
+        <div class="pn-bar" id="pn-bar-open"><img src="assets/captures/menubar-open.png" /></div>
+        <div id="pn-shadow">
+          <div id="pn-mask">
+            <video id="pn-video" class="clip" src="assets/generated/panel.mp4" muted playsinline
+                   data-start="0" data-duration="13.1" data-track-index="1"></video>
+          </div>
+        </div>
+        <div class="cursor" id="pn-cursor"></div>
+      </div>
+      <h2 class="title pn-title" id="pn-a"><span class="line">Left-click</span><span class="line">for controls.</span></h2>
+      <h2 class="title pn-title" id="pn-b"><span class="line">Darker,</span><span class="line">or brighter.</span></h2>
+      <p class="sub pn-sub" id="pn-b-sub">Low-pass cutoff, 20 to 500 Hz</p>
+      <h2 class="title pn-title" id="pn-c"><span class="line">Tune out</span><span class="line">the voices.</span></h2>
+      <p class="sub pn-sub" id="pn-c-sub">Speech Blocker masks nearby talk</p>
+      <h2 class="title pn-title" id="pn-d"><span class="line">Set it,</span><span class="line">and it stays.</span></h2>
+      <p class="sub pn-sub" id="pn-d-sub">Hush remembers sound and volume</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const P = window.HUSH.panel;               // timings read from the recorded take
+      const d = window.HUSH.duration.panel;
+      const track = window.HUSH_TRACK;
+      const tl = gsap.timeline({ paused: true });
+      const cursor = document.getElementById("pn-cursor");
+      const mask = document.getElementById("pn-mask");
+      cursor.innerHTML = window.HUSH.cursorSvg;
+
+      // Panel outline (window points): follows the panel's height as it animates.
+      const outline = (b) => `path('M 13 33 Q 13 13 33 13 L 180 13 L 193 1 L 206 13 L 353 13 Q 373 13 373 33 ` +
+        `L 373 ${b - 20} Q 373 ${b} 353 ${b} L 33 ${b} Q 13 ${b} 13 ${b - 20} Z')`;
+      const bottomAt = (t) => {
+        const f = track[Math.min(track.length - 1, Math.max(0, Math.round(t * 30)))];
+        return f.open ? (f.bottom + 1) / 2 : null;
+      };
+      // Camera: always pinned to the top of the screen, so the menu bar stays whole.
+      // view(scale, where the panel's centre line lands in the frame).
+      // Never so far left that the frame runs off the desktop's right edge.
+      const view = (s, fx) => ({ x: Math.max(1920 - 1600 * s, fx - 1351 * s), y: 0, scale: s });
+      const WIDE = { x: -451 * 1.7, y: 0, scale: 1.7 };
+      const CUTOFF = view(2.15, 1345);
+      const VOLUME = view(2.05, 1356);
+      gsap.set("#pn-world", WIDE);
+      tl.to("#pn-world", { ...CUTOFF, duration: 0.6, ease: "power3.inOut" }, P.drag1 - 0.75);
+      tl.to("#pn-world", { ...WIDE, duration: 0.55, ease: "power3.inOut" }, P.speech - 0.85);
+      tl.to("#pn-world", { ...VOLUME, duration: 0.55, ease: "power3.inOut" }, P.volume - 0.65);
+      tl.to("#pn-world", { ...WIDE, duration: 0.6, ease: "power3.inOut" }, P.volumeEnd + 0.45);
+
+      // Cursor (window points), at the positions the take script used.
+      const at = (x, y) => ({ x: 1158 + x - 2, y: 26 + y - 2 });
+      const move = (x, y, end, duration) => tl.to(cursor, { ...at(x, y), duration, ease: "power2.inOut" }, end - duration);
+      const press = (t) => {
+        tl.to(cursor, { scale: 0.82, transformOrigin: "0 0", duration: 0.07 }, t - 0.07);
+        tl.to(cursor, { scale: 1, duration: 0.12 }, t);
+      };
+      gsap.set(cursor, at(60, 120));
+      move(190, -11, P.open, 0.6); press(P.open);
+      move(82, 54, P.focus, 0.55); press(P.focus);
+      move(322, 253.5, P.drag1, 0.6);
+      move(100, 147.5, P.speech, 0.55); press(P.speech);
+      move(188.5, 254, P.volume, 0.6);
+      tl.to(cursor, { ...at(300, 330), duration: 0.7, ease: "power2.inOut" }, P.volumeEnd + 0.4);
+      // During the two drags and the volume drag, the cursor rides the knob in the video.
+      const ride = (from, to, key, x0, x1, y) => {
+        const state = { t: from };
+        tl.to(state, {
+          t: to, duration: to - from, ease: "none",
+          onUpdate: () => {
+            const f = track[Math.min(track.length - 1, Math.max(0, Math.round((state.t + P.media) * 30)))];
+            if (!f || f[key] === null) return;
+            const p = key === "cutoff" ? (f.cutoff - 20) / 480 : f.volume;
+            gsap.set(cursor, at(x0 + p * (x1 - x0), y));
+          },
+        }, from);
+      };
+      ride(P.drag1, P.drag1End, "cutoff", 56.5, 322.5, 253.5);
+      ride(P.drag2, P.drag2End, "cutoff", 56.5, 322.5, 253.5);
+      ride(P.volume, P.volumeEnd, "volume", 54, 323, 254);
+
+      // Before the click there is no panel; after it, the outline tracks every frame.
+      const clock = { t: 0 };
+      tl.to(clock, {
+        t: d, duration: d, ease: "none",
+        onUpdate: () => {
+          const b = bottomAt(clock.t + P.media);
+          const open = clock.t >= P.open && b !== null;
+          gsap.set("#pn-shadow", { opacity: open ? 1 : 0 });
+          gsap.set("#pn-bar-open", { opacity: open ? 1 : 0 });
+          if (open) mask.style.clipPath = outline(b);
+        },
+      }, 0);
+      gsap.set(["#pn-shadow", "#pn-bar-open"], { opacity: 0 });
+
+      // Titles: one at a time on the left.
+      const show = (ids, start, end) => {
+        tl.fromTo(ids, { opacity: 0, y: 46, filter: "blur(12px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, stagger: 0.09, ease: "power4.out" }, start);
+        tl.to(ids, { opacity: 0, filter: "blur(10px)", duration: 0.18 }, end - 0.18);
+      };
+      gsap.set([".pn-title", ".pn-sub"], { opacity: 0 });
+      show(["#pn-a"], 0.12, P.drag1 - 0.55);
+      show(["#pn-b", "#pn-b-sub"], P.drag1 - 0.4, P.speech - 0.55);
+      show(["#pn-c", "#pn-c-sub"], P.speech - 0.1, P.volume - 0.5);
+      show(["#pn-d", "#pn-d-sub"], P.volume - 0.3, d);
+      tl.set({}, {}, d);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["panel"] = tl;
+    })();
+  </script>
+</template>

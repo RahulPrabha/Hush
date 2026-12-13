@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #tm-title { left: 268px; top: 112px; font-size: 92px; margin: 0; white-space: nowrap; }
+    #tm-window { position: absolute; left: 268px; top: 278px; width: 1384px; height: 644px;
+      border-radius: 30px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45); }
+    #tm-clip { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; }
+    #tm-video { position: absolute; left: 0; top: 0; width: 1384px; height: 644px; display: block; }
+    #tm-note { left: 272px; top: 960px; font-size: 38px; color: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="terminal" data-width="1920" data-height="1080">
+    <div class="stage">
+      <h2 class="title" id="tm-title">Or just ask your terminal.</h2>
+      <div id="tm-window">
+        <div id="tm-clip">
+          <video id="tm-video" class="clip" src="assets/generated/terminal.mp4" muted playsinline
+                 data-start="0" data-duration="8.4" data-track-index="1"></video>
+        </div>
+      </div>
+      <!-- Remove this line once a release with the hush command is out (v1.4.0 has none). -->
+      <p class="sub" id="tm-note">Coming in the next release</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const d = window.HUSH.duration.terminal;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#tm-title", { opacity: 0, y: 46, filter: "blur(12px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, 0.1);
+      tl.fromTo("#tm-window", { x: 700, opacity: 0, filter: "blur(18px)" },
+        { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#tm-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      tl.to(["#tm-title", "#tm-window", "#tm-note"], { opacity: 0, y: -60, filter: "blur(14px)", duration: 0.28, stagger: 0.03, ease: "power3.in" }, d - 0.36);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["terminal"] = tl;
+    })();
+  </script>
+</template>

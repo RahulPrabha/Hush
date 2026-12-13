@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Written by scripts/build.mjs from timeline.json. Edit those, not this. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Hush launch video</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <script src="assets/generated/data.js"></script>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.2" data-width="1920" data-height="1080">
+      <div class="ground"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="nothing" data-composition-id="nothing" data-composition-src="compositions/nothing.html" data-start="5" data-duration="3.6" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html" data-start="8.6" data-duration="3.5" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="panel" data-composition-id="panel" data-composition-src="compositions/panel.html" data-start="12.1" data-duration="13.1" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="extras" data-composition-id="extras" data-composition-src="compositions/extras.html" data-start="25.2" data-duration="6.8" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="terminal" data-composition-id="terminal" data-composition-src="compositions/terminal.html" data-start="32" data-duration="8.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="private" data-composition-id="private" data-composition-src="compositions/private.html" data-start="40.4" data-duration="4.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <div id="end" data-composition-id="end" data-composition-src="compositions/end.html" data-start="44.8" data-duration="5.4" data-track-index="1" data-width="1920" data-height="1080"></div>
+      <audio id="soundtrack" src="assets/generated/soundtrack-full-mix.wav" data-start="0" data-duration="50.2" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true }).set({}, {}, 50.2);
+    </script>
+  </body>
+</html>

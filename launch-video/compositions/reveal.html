@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rv-icon { position: absolute; left: 250px; top: 300px; width: 460px; height: 460px; }
+    #rv-name { left: 764px; top: 338px; font-size: 290px; margin: 0; }
+    #rv-sub { left: 780px; top: 676px; font-size: 50px; }
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1920" data-height="1080">
+    <div class="stage">
+      <img id="rv-icon" src="assets/generated/app-icon.png" />
+      <h2 class="title" id="rv-name">Hush</h2>
+      <p class="sub" id="rv-sub">Ambient noise in your menu bar</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const d = window.HUSH.duration.reveal;
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#rv-icon", { scale: 0.55, opacity: 0, filter: "blur(18px)" },
+        { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "back.out(1.25)" }, 0.04);
+      tl.fromTo("#rv-name", { clipPath: "inset(-10% 100% -20% 0)" }, { clipPath: "inset(-10% -4% -20% 0)", duration: 0.55, ease: "power3.inOut" }, 0.28);
+      tl.fromTo("#rv-sub", { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, 0.5);
+      // The icon shrinks into its place in the menu bar of the next scene.
+      tl.to(["#rv-name", "#rv-sub"], { opacity: 0, filter: "blur(12px)", duration: 0.22 }, d - 0.5);
+      tl.to("#rv-icon", { x: 1526 - 480, y: 26 - 530, scale: 0.075, duration: 0.5, ease: "power3.inOut" }, d - 0.52);
+      tl.to("#rv-icon", { opacity: 0, duration: 0.08 }, d - 0.08);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["reveal"] = tl;
+    })();
+  </script>
+</template>
