@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+.hyperframes/
+renders/
+snapshots/
+captures-raw/
+assets/vendor/
+assets/fonts/
+assets/generated/
+# The repository ignores captures/ at any depth; these ones are sources.
+!assets/captures/

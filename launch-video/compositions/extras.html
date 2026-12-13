@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ex-bar { position: absolute; left: 0; top: 0; width: 1582px; height: 26px; overflow: hidden; }
+    #ex-bar img { left: 0; top: 0; width: 1600px; height: 26px; }
+    #ex-world .panel-still { left: 1158px; top: 26px; width: 386px; }
+    .ex-title { left: 120px; top: 364px; font-size: 112px; margin: 0; }
+    .ex-sub { left: 126px; top: 646px; font-size: 36px; }
+  </style>
+  <div id="root" data-composition-id="extras" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="world" id="ex-world" data-layout-allow-overflow>
+        <div id="ex-bar"><img src="assets/captures/menubar-open.png" /></div>
+        <img class="panel-still" id="ex-speech" src="assets/captures/panel-speech.png" />
+        <img class="panel-still" id="ex-light" src="assets/captures/panel-light.png" />
+        <img class="panel-still ex-lang" id="ex-fr" src="assets/captures/panel-fr.png" />
+        <img class="panel-still ex-lang" id="ex-de" src="assets/captures/panel-de.png" />
+        <img class="panel-still ex-lang" id="ex-ja" src="assets/captures/panel-ja.png" />
+        <img class="panel-still ex-lang" id="ex-ko" src="assets/captures/panel-ko.png" />
+        <img class="panel-still ex-lang" id="ex-zh" src="assets/captures/panel-zh-Hans.png" />
+        <img class="panel-still ex-lang" id="ex-pt" src="assets/captures/panel-pt-BR.png" />
+        <img class="panel-still ex-lang" id="ex-it" src="assets/captures/panel-it.png" />
+        <img class="panel-still" id="ex-en" src="assets/captures/panel-en.png" />
+        <img class="panel-still" id="ex-login" src="assets/captures/panel-login-on.png" />
+      </div>
+      <h2 class="title ex-title" id="ex-a"><span class="line">Light</span><span class="line">or dark.</span></h2>
+      <h2 class="title ex-title" id="ex-b"><span class="line">Nine</span><span class="line">languages.</span></h2>
+      <h2 class="title ex-title" id="ex-c"><span class="line">Launch</span><span class="line">at login.</span></h2>
+      <p class="sub ex-sub" id="ex-c-sub">Off until you turn it on</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const d = window.HUSH.duration.extras;
+      const tl = gsap.timeline({ paused: true });
+      gsap.set("#ex-world", { x: -451 * 1.7, y: 0, scale: 1.7 });
+      gsap.set([".panel-still", ".ex-title", ".ex-sub"], { opacity: 0 });
+      gsap.set("#ex-speech", { opacity: 1 });
+      // One panel that keeps changing in place.
+      const swap = (id, t) => {
+        tl.set(".panel-still", { opacity: 0 }, t);
+        tl.set(id, { opacity: 1 }, t);
+        tl.fromTo(id, { scale: 0.975, transformOrigin: "50% 0%" }, { scale: 1, duration: 0.22, ease: "power3.out" }, t);
+      };
+      swap("#ex-light", 0.25);
+      const langs = ["#ex-fr", "#ex-de", "#ex-ja", "#ex-ko", "#ex-zh", "#ex-pt", "#ex-it"];
+      langs.forEach((id, i) => swap(id, 1.75 + i * 0.36));
+      swap("#ex-en", 1.75 + langs.length * 0.36);
+      swap("#ex-login", 4.6);
+      const show = (ids, start, end) => {
+        tl.fromTo(ids, { opacity: 0, y: 46, filter: "blur(12px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, stagger: 0.09, ease: "power4.out" }, start);
+        tl.to(ids, { opacity: 0, filter: "blur(10px)", duration: 0.16 }, end - 0.16);
+      };
+      show(["#ex-a"], 0.12, 1.72);
+      show(["#ex-b"], 1.75, 4.35);
+      show(["#ex-c", "#ex-c-sub"], 4.38, d - 0.1);
+      tl.to("#ex-world", { x: -451 * 1.7 + 760, filter: "blur(16px)", opacity: 0, duration: 0.3, ease: "power3.in" }, d - 0.3);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["extras"] = tl;
+    })();
+  </script>
+</template>

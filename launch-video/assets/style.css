@@ -1,0 +1,29 @@
+/* Hush's own colours: the App Store screenshot gradient and type colours
+   (docs/app-store/make_screenshots.py), the site's warm accent (docs/index.html)
+   and the app's near-black. */
+@font-face {
+  font-family: "HushInter";
+  src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+}
+:root {
+  --bg-top: #261a13;
+  --bg-bottom: #704224;
+  --ink: #faf4ec;
+  --soft: #e2ceba;
+  --accent: #e0a576;
+}
+html, body { margin: 0; padding: 0; background: var(--bg-top); }
+body { font-family: "HushInter"; color: var(--ink); -webkit-font-smoothing: antialiased; }
+.ground { position: absolute; inset: 0; background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)); }
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.line { display: block; white-space: nowrap; }
+.title { position: absolute; font-weight: 800; letter-spacing: -0.025em; line-height: 1.04; color: var(--ink); }
+.sub { position: absolute; font-weight: 500; letter-spacing: -0.005em; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+/* A desktop in screen points (the capture VM's 1600x1000 display), moved as a camera. */
+.world { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)); }
+.world img, .world video { position: absolute; display: block; }
+.cursor { position: absolute; left: 0; top: 0; }
+.cursor svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+.panel-still { position: absolute; display: block; filter: drop-shadow(0 26px 40px rgba(0, 0, 0, 0.45)); }
