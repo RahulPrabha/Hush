@@ -60,9 +60,9 @@ benefits, "free", App Store availability.
 
 - **20 s cut:** shots 1, 3, the Speech Blocker half of 4, and 8. In
   `timeline.json` drop the other scenes; trim the panel take with a media offset
-  in `scripts/build.mjs`. About an hour.
+  in `scripts/build.mjs`. A small job.
 - **Vertical 1080×1920:** the captures are 2× so there is resolution to spare.
   Each scene needs a second layout (words above, panel or menu bar below), the
   camera positions in `hook.html` and `panel.html` re-aimed, and a narrower
-  Terminal window re-captured (56 columns is too small on a phone). About half a
-  day, most of it the terminal and panel framing.
+  Terminal window re-captured (56 columns is too small on a phone). The bigger
+  job, mostly the terminal and panel framing.
